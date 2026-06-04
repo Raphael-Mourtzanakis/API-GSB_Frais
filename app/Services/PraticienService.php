@@ -18,7 +18,7 @@ class PraticienService
                 ->where('praticien.nom_praticien', 'LIKE', '%'.$search.'%')
                 ->orWhere('type_praticien.lib_type_praticien', 'LIKE', '%'.$search.'%')
                 ->join("type_praticien", "type_praticien.id_type_praticien", "=", "praticien.id_type_praticien")
-                ->orderBy('praticien.nom_praticien')->orderBy('praticien.prenom_praticien')
+                ->orderBy('praticien.coef_notoriete','desc')->orderBy('praticien.nom_praticien')->orderBy('praticien.prenom_praticien')
                 ->get();
 
             return $praticiens;
